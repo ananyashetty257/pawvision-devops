@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    image: pawvision:1.0.0
+    ports: ["3001:3001"]
+    environment:
+      APP_NAME: PawVision
+      MONGO_URI: mongodb://mongo:27017/pawvision
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD","mongosh","--quiet","--eval","db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+volumes:
+  mongo_data:

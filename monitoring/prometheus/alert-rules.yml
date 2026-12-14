@@ -1,0 +1,16 @@
+groups:
+  - name: pawvision-health
+    rules:
+      - alert: PawVisionUnavailable
+        expr: up{job="pawvision-app"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: PawVision is unavailable
+          description: Prometheus cannot scrape the PawVision metrics endpoint.
+      - alert: PawVisionHighCpu
+        expr: rate(pawvision_process_cpu_seconds_total[5m]) > 0.8
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: PawVision process CPU is high

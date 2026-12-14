@@ -1,0 +1,1 @@
+Apply namespace, ConfigMap, Secret, Deployment and Service in that order. The image must already exist in the cluster. See the root README for exact commands. The sample Secret contains placeholders only; never commit real credentials.\n

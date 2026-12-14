@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pawvision-config
+  namespace: pawvision
+data:
+  APP_NAME: PawVision
+  PORT: "3000"

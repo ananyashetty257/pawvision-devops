@@ -1,0 +1,17 @@
+replicaCount: 2
+image:
+  repository: pawvision
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+service:
+  type: NodePort
+  port: 80
+  targetPort: 3001
+config:
+  appName: PawVision
+  bannerMessage: "Classify a cat or dog photo"
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: 500m, memory: 512Mi}
+secret:
+  mongoUri: mongodb://pawvision-mongo:27017/pawvision

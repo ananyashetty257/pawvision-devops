@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pawvision-one-time-check
+  namespace: pawvision
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: health-check
+          image: curlimages/curl:8.11.1
+          command: ["sh","-c"]
+          args: ["curl -fsS http://pawvision/health && echo 'One-time check completed'"]
+  backoffLimit: 2

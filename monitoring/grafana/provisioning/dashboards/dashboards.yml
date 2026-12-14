@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: PawVision
+    folder: PawVision
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards
