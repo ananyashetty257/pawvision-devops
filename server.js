@@ -10,7 +10,7 @@ const preds=new client.Counter({name:'pawvision_predictions_total',help:'Classif
 app.use((req,res,next)=>{res.on('finish',()=>reqs.inc({method:req.method,route:req.path,status:String(res.statusCode)}));next();});
 let Prediction;
 if(MONGO_URI){Prediction=mongoose.model('Prediction',new mongoose.Schema({filename:String,label:String,confidence:Number,createdAt:{type:Date,default:Date.now}}));mongoose.connect(MONGO_URI).then(()=>console.log('MongoDB connected')).catch(e=>console.error(e.message));}
-app.get('/health',(_q,s)=>s.json({status:'ok',app:process.env.APP_NAME||'PawVision'}));
+app.get('/health',(_q,s)=>s.json({status:'ok',app:process.env.APP_NAME||'PawVision',version:process.env.APP_VERSION||'dev'}));
 app.get('/api/metrics',async(_q,s)=>{s.set('Content-Type',registry.contentType);s.end(await registry.metrics());});
 app.get('/api/history',async(_q,s)=>{if(!Prediction||mongoose.connection.readyState!==1)return s.json({items:[]});s.json({items:await Prediction.find().sort({createdAt:-1}).limit(8).lean()});});
 app.post('/api/classifications',upload.single('image'),async(q,s)=>{

@@ -9,6 +9,7 @@ services:
     depends_on:
       mongo:
         condition: service_healthy
+    networks: [pawvision-net]
     restart: unless-stopped
   mongo:
     image: mongo:7
@@ -19,6 +20,10 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    networks: [pawvision-net]
     restart: unless-stopped
+networks:
+  pawvision-net:
+    driver: bridge
 volumes:
   mongo_data:

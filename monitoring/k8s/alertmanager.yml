@@ -1,0 +1,11 @@
+route:
+  receiver: operations-team
+  group_by: [alertname]
+  group_wait: 5s
+  group_interval: 15s
+  repeat_interval: 2h
+receivers:
+  - name: operations-team
+    webhook_configs:
+      - url: http://alert-webhook:5001/
+        send_resolved: true
