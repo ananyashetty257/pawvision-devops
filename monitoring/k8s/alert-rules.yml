@@ -1,0 +1,24 @@
+groups:
+  - name: pawvision
+    rules:
+      - alert: PawVisionUnavailable
+        expr: (sum(up{job="pawvision-app"}) or vector(0)) == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: PawVision is unavailable
+          description: No PawVision pod is answering Prometheus.
+      - alert: PawVisionHighCpu
+        expr: sum by (pod) (rate(container_cpu_usage_seconds_total{namespace="pawvision",container="pawvision"}[1m])) > 0.3
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "High CPU on {{ $labels.pod }}"
+          description: "CPU is {{ $value | humanize }} cores (limit 0.5)."
+      - alert: PawVisionHighMemory
+        expr: sum by (pod) (container_memory_working_set_bytes{namespace="pawvision",container="pawvision"}) > 400 * 1024 * 1024
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "High memory on {{ $labels.pod }}"
+          description: "Working set is above 400 MiB (limit 512 MiB)."
