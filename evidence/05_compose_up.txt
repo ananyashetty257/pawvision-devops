@@ -1,0 +1,70 @@
+$ docker compose up --build -d
+ Image pawvision:1.0.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 554B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 461B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:20-alpine
+#3 ...
+
+#4 [auth] library/node:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:20-alpine
+#3 DONE 3.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 75B done
+#5 DONE 0.0s
+
+#6 [1/7] FROM docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#6 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 47.15kB 0.1s done
+#7 DONE 0.1s
+
+#8 [3/7] COPY package*.json ./
+#8 CACHED
+
+#9 [2/7] WORKDIR /app
+#9 CACHED
+
+#10 [5/7] COPY server.js ./
+#10 CACHED
+
+#11 [6/7] COPY public ./public
+#11 CACHED
+
+#12 [4/7] RUN npm install --omit=dev
+#12 CACHED
+
+#13 [7/7] RUN mkdir -p uploads && chown -R node:node /app
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:7ff4b86d291f73bbf473ebe073ec60680588e539845438c20907d3f59b76bf17 done
+#14 exporting config sha256:e3e2f18fd01edb8b156e828b1f0dde1615bbeb11ffc9a87bf0a9ed536828ff3d
+#14 exporting config sha256:e3e2f18fd01edb8b156e828b1f0dde1615bbeb11ffc9a87bf0a9ed536828ff3d done
+#14 exporting attestation manifest sha256:10cae2381d3064b15b24d26a1c49e598dab193c2e6d277adf5a772a2efb1dc31 done
+#14 exporting manifest list sha256:794b80a6afee124e5ab9f20a66b4a9a8aa49792e8c3be15fc642dd65b651be2f done
+#14 naming to docker.io/library/pawvision:1.0.0 done
+#14 unpacking to docker.io/library/pawvision:1.0.0 done
+#14 DONE 0.1s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image pawvision:1.0.0 Built 
+ Container cats-vs-dogs-devops-mongo-1 Running 
+ Container cats-vs-dogs-devops-app-1 Recreate 
+ Container cats-vs-dogs-devops-app-1 Recreated 
+ Container cats-vs-dogs-devops-mongo-1 Waiting 
+ Container cats-vs-dogs-devops-mongo-1 Healthy 
+ Container cats-vs-dogs-devops-app-1 Starting 
+ Container cats-vs-dogs-devops-app-1 Started 

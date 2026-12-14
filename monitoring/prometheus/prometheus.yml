@@ -12,4 +12,4 @@ scrape_configs:
   - job_name: pawvision-app
     metrics_path: /api/metrics
     static_configs:
-      - targets: [pawvision.pawvision.svc.cluster.local:80]
+      - targets: [host.docker.internal:8083]

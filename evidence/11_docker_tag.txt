@@ -1,0 +1,5 @@
+$ docker tag pawvision:1.0.0 annyeah/pawvision:1.0.0 && docker tag pawvision:1.0.0 annyeah/pawvision:latest && docker images | grep pawvision
+annyeah/pawvision:1.0.0                                                                                fe9729a7d1fe        268MB         63.1MB        
+annyeah/pawvision:latest                                                                               fe9729a7d1fe        268MB         63.1MB        
+pawvision:1.0.0                                                                                        fe9729a7d1fe        268MB         63.1MB        
+pawvision:1.0.1                                                                                        3d4899f0f955        268MB         63.1MB        

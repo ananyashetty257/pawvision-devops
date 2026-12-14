@@ -1,0 +1,5 @@
+$ docker volume ls | grep -i mongo; docker network ls | grep -i cats
+local     cats-vs-dogs-devops_mongo_data
+local     mongo_data
+local     studyhub_mongodb_data
+8b0ae547efdc   cats-vs-dogs-devops_default   bridge    local

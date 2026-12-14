@@ -1,0 +1,4 @@
+$ docker compose ps
+NAME                          IMAGE             COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+cats-vs-dogs-devops-app-1     pawvision:1.0.0   "docker-entrypoint.s…"   app       19 seconds ago   Up 15 seconds (healthy)   0.0.0.0:3001->3001/tcp, [::]:3001->3001/tcp
+cats-vs-dogs-devops-mongo-1   mongo:7           "docker-entrypoint.s…"   mongo     2 hours ago      Up 2 hours (healthy)      27017/tcp

@@ -1,0 +1,3 @@
+$ kubectl get nodes
+NAME                           STATUS   ROLES           AGE   VERSION
+devops-cluster-control-plane   Ready    control-plane   12d   v1.37.0
